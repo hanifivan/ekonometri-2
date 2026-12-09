@@ -667,6 +667,12 @@
   .akis-kars td { padding: .4em .7em; border-bottom: 1px solid var(--border); vertical-align: top; }
   .akis-kars td:first-child { font-weight: 700; color: var(--navy); }
   .akis-kars .iyi { color: #1D9E75; font-weight: 700; } .akis-kars .kotu { color: #E24B4A; font-weight: 700; }
+  /* denklem atfı: "(5) numaralı model" içindeki (5) tıklanır, denklem küçük kutuda görünür (2026-12-09) */
+  .akis button.dref { font: inherit; line-height: inherit; color: var(--teal); font-weight: 700; background: none; border: 0; border-bottom: 2px dotted var(--teal); border-radius: 0; padding: 0 .1em; margin: 0; cursor: pointer; }
+  .akis button.dref:hover, .akis button.dref.acik { background: #FFF3C4; }
+  .akis .dref-kutu { position: fixed; z-index: 700; width: max-content; max-width: calc(100vw - 16px); box-sizing: border-box; background: #fff; border: 2px solid var(--teal); border-radius: 8px; padding: .35em .5em; box-shadow: 0 8px 28px rgba(12,35,64,.28); line-height: 1.5; cursor: auto; }
+  .akis .dref-kutu .eq { font-size: 1em; margin: 0; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  @media print { .dref-kutu { display: none; } }
   .akis.tam .grid2 { gap: .6em; } .akis.tam .card h4 { margin: 0 0 .2em; }
   /* slayt ekranı: pencereyi kaplar, yazı slayt ekrana sığacak kadar büyütülür (betik) */
   .akis.tam { position: fixed; inset: 0; z-index: 600; background: var(--navy); border: 0; border-radius: 0; display: flex; flex-direction: column; }
@@ -1374,7 +1380,7 @@
         <div class="asama card"><b>β₁: uzun dönem etki.</b> (1) numaralı modeldeki katsayıdır; beklentiler tam uyum sağladığında X'teki bir birimlik değişmenin Y'de yarattığı değişmedir.</div>
         <div class="asama card"><b>1.</b> Uyumcu beklenti modeli otoregresivdir: Y<sub>t−1</sub> açıklayıcı değişkendir.</div>
         <div class="asama card"><b>2.</b> v<sub>t</sub> = u<sub>t</sub> − (1 − γ)u<sub>t−1</sub> otokorelasyonludur ve Y<sub>t−1</sub> ile ilişkilidir; EKK tahmincileri tutarsızdır.</div>
-        <div class="asama card"><b>3.</b> (5) numaralı model Koyck modeli ile aynı biçimdedir (λ = 1 − γ).</div>
+        <div class="asama card"><b>3.</b> (5) numaralı model <span data-denk="akis-koyck:5" data-ad="Koyck modeli, 8. başlık">Koyck modeli</span> ile aynı biçimdedir (λ = 1 − γ).</div>
       </div>
 
       <div class="akis-slayt"><h4>Deneyin: gerçekleşen X ve beklenen X*</h4>
@@ -1401,7 +1407,8 @@
         <div class="asama"><p>Bu kez bağımlı değişkenin istenen (arzu edilen) düzeyi Y<sub>t</sub>* söz konusudur:</p>
           <div class="eq c">Y<sub>t</sub>* = β₀ + β₁X<sub>t</sub> + u<sub>t</sub> &nbsp;<span class="lbl">(1)</span></div></div>
         <div class="asama"><p>Y<sub>t</sub>* doğrudan gözlenemez. Örnek:</p>
-          <ul class="akis-liste"><li>Y<sub>t</sub>*: bir firmanın arzu ettiği stok düzeyi</li><li>Y<sub>t</sub>: gerçekleşen stok düzeyi</li><li>X<sub>t</sub>: satış miktarı</li></ul></div>
+          <ul class="akis-liste"><li>Y<sub>t</sub>*: bir firmanın arzu ettiği stok düzeyi</li><li>X<sub>t</sub>: satış miktarı</li></ul>
+          <p>Gözlenen değer, gerçekleşen stok düzeyi Y<sub>t</sub>'dir. Y<sub>t</sub> bu denklemde yer almaz; modele bir sonraki slayttaki hipotezle girer.</p></div>
         <div class="asama info-box">Belirsizlik ve uyum maliyetleri nedeniyle istenen ile gerçekleşen düzey arasındaki açık bir dönemde kapatılamaz; her dönem açığın bir kısmı kapatılır.</div>
       </div>
 
@@ -2673,6 +2680,63 @@ document.querySelectorAll('.kd-giris').forEach(k => {
 // ---------- AKIŞ: bölüm içi slayt slayt anlatım (hoca isteği 2026-11-25) ----------
 // .akis kabındaki her .akis-slayt bir slayttır; içindeki .asama öğeleri sırayla belirir. İleri: sıradaki adım, adımlar bitince sonraki slayt.
 // Slayt ekranında → / boşluk / tıklama ilerletir, ← geri alır, Esc çıkar. "Tümünü göster" bütün slaytları alt alta açar (okuma ve yazdırma için).
+// ---------- DENKLEM ATFI: metindeki "(5) numaralı model" atfına tıklanınca o denklem küçük bir kutuda görünür (hoca isteği 2026-12-09) ----------
+// Atıflar kendiliğinden bulunur: aynı akıştaki .eq .lbl etiketi "(n)" ile başlayan ilk denklem hedeftir. Denklem atıfla aynı slayttaysa düğme yapılmaz.
+// Başka başlıktaki denkleme atıf içerikte elle işaretlenir: <span data-denk="akis-koyck:5" data-ad="Koyck modeli, 8. başlık">Koyck modeli</span>.
+// Fareyle üzerine gelince görünür, çekilince kapanır; tıklanınca (telefonda dokununca) sabitlenir, yeniden tıklanınca ya da Esc ile kapanır.
+const DREF = { kutu: null, ref: null, sabit: false };
+function drefKapat() { if (!DREF.kutu) return false; DREF.kutu.remove(); DREF.ref.classList.remove('acik'); DREF.ref.setAttribute('aria-expanded', 'false'); DREF.kutu = DREF.ref = null; DREF.sabit = false; return true; }
+function drefAc(ref, eq, kok, ad) {
+  drefKapat();
+  const kutu = document.createElement('div'); kutu.className = 'dref-kutu'; kutu.setAttribute('role', 'note');
+  const k = eq.cloneNode(true); k.removeAttribute('style'); k.querySelectorAll('.gider').forEach(g => g.classList.remove('gider'));
+  if (ad) { const l = k.querySelector('.lbl'); if (l) l.textContent = '(' + ad + ')'; }
+  kutu.appendChild(k);
+  kok.appendChild(kutu);
+  const taban = parseFloat(getComputedStyle(kok.querySelector('.akis-sahne')).fontSize); let px = taban * 1.15;
+  const sig = () => { kutu.style.fontSize = px + 'px'; return k.scrollWidth <= k.clientWidth + 1; };
+  if (innerWidth <= 700) { px = taban; k.style.whiteSpace = 'normal'; kutu.style.fontSize = px + 'px'; }   // telefonda uzun denklem küçültülmez, kutunun içinde alt satıra geçer
+  else while (!sig() && px > 12) px *= .93;
+  const r = ref.getBoundingClientRect(), w = kutu.offsetWidth, h = kutu.offsetHeight, bos = 8;
+  let ust = r.bottom + 6; if (ust + h > innerHeight - bos && r.top - 6 - h >= bos) ust = r.top - 6 - h;
+  kutu.style.left = Math.max(bos, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - bos)) + 'px'; kutu.style.top = ust + 'px';
+  ref.classList.add('acik'); ref.setAttribute('aria-expanded', 'true'); DREF.kutu = kutu; DREF.ref = ref;
+}
+function drefHedef(kok) {
+  if (!kok._dref) { kok._dref = {}; kok.querySelectorAll('.eq .lbl').forEach(l => { const m = /^\s*\((\d+)\)/.exec(l.textContent); if (m && !kok._dref[m[1]]) kok._dref[m[1]] = l.closest('.eq'); }); }
+  return kok._dref;
+}
+function drefDugme(metinHTML, eq, kok, ad) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'dref'; b.innerHTML = metinHTML; b.setAttribute('aria-expanded', 'false');   // title verilmez: tarayıcının ipucu balonu açılan denklemin üzerine biniyordu (2026-12-09)
+  b.onclick = e => { e.stopPropagation(); if (DREF.ref === b && DREF.sabit) { drefKapat(); return; } if (DREF.ref !== b) drefAc(b, eq, kok, ad); DREF.sabit = true; };
+  b.onmouseenter = () => { if (matchMedia('(hover: hover)').matches && DREF.ref !== b && !DREF.sabit) drefAc(b, eq, kok, ad); };
+  b.onmouseleave = () => { if (DREF.ref === b && !DREF.sabit) drefKapat(); };
+  return b;
+}
+function drefKur(kok) {
+  // elle işaretlenen atıflar (başka akıştaki denklem)
+  kok.querySelectorAll('[data-denk]').forEach(el => {
+    const [id, no] = el.dataset.denk.split(':'), k2 = document.getElementById(id), eq = k2 && drefHedef(k2)[no]; if (!eq) return;
+    el.replaceWith(drefDugme(el.innerHTML, eq, kok, el.dataset.ad || ''));
+  });
+  const hedef = drefHedef(kok);
+  if (!Object.keys(hedef).length) return;
+  const slaytta = (d, no) => { const sl = d.parentElement.closest('.akis-slayt'); return !!sl && [...sl.querySelectorAll('.eq .lbl')].some(l => l.textContent.trim().startsWith('(' + no + ')')); };
+  const yuru = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT), dugumler = [];
+  while (yuru.nextNode()) { const d = yuru.currentNode; if (/\(\d+\) numaralı/.test(d.nodeValue) && !d.parentElement.closest('.eq, button, a, h4')) dugumler.push(d); }
+  dugumler.forEach(d => {
+    const fr = document.createDocumentFragment();
+    d.nodeValue.split(/(\(\d+\))(?= numaralı)/).forEach((p, i) => {
+      const no = i % 2 ? p.slice(1, -1) : null;
+      if (no && hedef[no] && !slaytta(d, no)) fr.appendChild(drefDugme(p, hedef[no], kok, ''));
+      else if (p) fr.appendChild(document.createTextNode(p));
+    });
+    d.replaceWith(fr);
+  });
+}
+document.addEventListener('click', e => { if (DREF.kutu && !(e.target.closest && e.target.closest('.dref-kutu'))) drefKapat(); });
+addEventListener('scroll', drefKapat, { passive: true }); addEventListener('resize', drefKapat);
+
 const AKISLAR = [];
 function akisKur(kok) {
   const slaytlar = [...kok.children].filter(c => c.classList.contains('akis-slayt')), n = slaytlar.length;
@@ -2710,6 +2774,7 @@ function akisKur(kok) {
     sahne.style.minHeight = Math.ceil(m + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) + 'px';
   }
   function ciz(yeniSlayt) {
+    drefKapat();
     const L = adimlar(A.s);
     slaytlar.forEach((sl, i) => sl.classList.toggle('acik', i === A.s));
     L.forEach((el, j) => el.classList.toggle('gorunur', j < A.a));
@@ -2743,6 +2808,7 @@ function akisKur(kok) {
   q('.a-tam').onclick = () => tam() ? tamKapat() : tamAc();
   q('.a-hepsi').onclick = () => { const h = kok.classList.toggle('hepsi'); q('.a-hepsi').textContent = h ? 'Slayt slayt göster' : 'Tümünü göster'; q('.a-geri').disabled = q('.a-ileri').disabled = h; olc(); if (!h) ciz(true); else if (innerWidth <= 700) eqSigdir(); grafik(kok); };
   sahne.addEventListener('click', e => {
+    if (drefKapat()) return;   // açık denklem kutusu varsa tıklama yalnız onu kapatır, slayt ilerlemez
     if (!tam()) return;
     if (e.target.closest('a[href^="#"]')) { tamKapat(false); return; }
     if (e.target.closest('button, a, input, select, textarea, label, summary, canvas, .widget')) return;
@@ -2752,11 +2818,13 @@ function akisKur(kok) {
   if (bolum) bolum.classList.add('akisli');
   if (bas) bas.addEventListener('click', e => { if (!e.target.closest('a, button')) tamAc(); });
   Object.assign(A, { ileri, geri, git, tamAc, tamKapat, tam, sigdir, olc });
+  drefKur(kok);
   AKISLAR.push(A); ciz(true); olc();
 }
 document.querySelectorAll('.akis').forEach(akisKur);
 document.addEventListener('keydown', e => {
   if (typeof ODAK !== 'undefined' && ODAK.el) return;
+  if (e.key === 'Escape' && drefKapat()) { e.preventDefault(); e.stopImmediatePropagation(); return; }   // Esc önce açık denklem kutusunu kapatır
   const t = e.target.tagName; if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
   const A = AKISLAR.find(x => x.tam()) || AKISLAR.find(x => x.kok === document.activeElement || x.kok.contains(document.activeElement)); if (!A) return;
   if (e.key === 'Escape' && A.tam()) { e.preventDefault(); A.tamKapat(); }
