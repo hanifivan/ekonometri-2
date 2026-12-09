@@ -631,6 +631,7 @@
   .akis-noktalar i { width: .65em; height: .65em; border-radius: 50%; background: #CBD5E1; cursor: pointer; }
   .akis-noktalar i.gecti { background: #8fc1c9; } .akis-noktalar i.acik { background: var(--teal); transform: scale(1.3); }
   .akis-sahne { padding: 1.1rem 1.3rem 1.3rem; font-size: 15px; line-height: 1.65; }
+  @media (min-width: 1200px) { .akis-sahne { font-size: 17px; } .akis:not(.tam) .akis-slayt .eq { font-size: 1.3em; } .akis:not(.tam) .akis-slayt .formula { font-size: 1.34em; } .akis:not(.tam) .akis-slayt #u-sonuc .eq { font-size: 1.08em; } }  /* denklemler 1,3 kat (22 px); 12. başlıktaki hesap kutusunun uzun sonuç satırı eski boyda, yoksa taşar */  /* sayfa içi görünüm, geniş ekran: 17 px'e kadar hiçbir formül ve tablo taşmıyor (18 px'te akis-ikiyorum'da bir formül taşar); hoca isteği 2026-12-09 */
   .akis-slayt { display: none; }
   .akis-slayt.acik, .akis.olcum .akis-slayt, .akis.hepsi .akis-slayt { display: block; }
   .akis.acilis .akis-slayt.acik { animation: akisGel .35s ease; }
