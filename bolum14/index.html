@@ -644,6 +644,7 @@
   .akis .card, .akis .info-box, .akis .warn-box { font-size: .95em; margin-top: 0; }
   .akis .card h4 { font-size: 1em; }
   .akis-not { color: var(--gray); font-size: .9em; text-align: center; }
+  .akis-not.hatirlat { margin-bottom: .3em; } .akis-not .hm { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; color: var(--navy); white-space: nowrap; }  /* 8. başlık 2. slayt: genel model hatırlatması */
   .akis-iki { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; }
   .akis .gider { background: #FFE9C7; border-radius: .25em; padding: .05em .25em; }
   .akis-tablo { border-collapse: collapse; width: 100%; margin: .2em 0 .8em; font-size: .98em; }
@@ -1151,7 +1152,8 @@
       </div>
 
       <div class="akis-slayt"><h4>β<sub>k</sub> = β₀λ<sup>k</sup> nasıl açılır?</h4>
-        <p class="asama">Varsayımda k yerine sırasıyla 0, 1 ve 2 değerleri verilerek her gecikmenin katsayısı elde edilir. Son sütun yalnızca bir sayısal örnektir: β₀ = 0,52 ve λ = 0,46 değerleri, <a href="#s9">9. başlıkta</a> tahmin edilecek tüketim fonksiyonundan alınmıştır.</p>
+        <div class="asama"><p>Varsayımda k yerine sırasıyla 0, 1 ve 2 değerleri verilerek her gecikmenin katsayısı elde edilir. Son sütun yalnızca bir sayısal örnektir: β₀ = 0,52 ve λ = 0,46 değerleri, <a href="#s9">9. başlıkta</a> tahmin edilecek tüketim fonksiyonundan alınmıştır.</p>
+          <p class="akis-not hatirlat">Genel model: <span class="hm">Y<sub>t</sub> = α + β₀X<sub>t</sub> + β₁X<sub>t−1</sub> + β₂X<sub>t−2</sub> + … + u<sub>t</sub></span></p></div>
         <table class="akis-tablo">
           <thead><tr class="asama"><th>k</th><th>Değişken</th><th>Katsayı</th><th>Sayısal örnek (β₀ = 0,52; λ = 0,46)</th></tr></thead>
           <tbody>
